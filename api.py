@@ -51,6 +51,20 @@ def teach():
     status_code = 200 if ok else 400
     return jsonify({"ok": ok, "message": msg}), status_code
 
+@app.get("/api/v1/metrics")
+def get_metrics():
+    vision_metrics = None
+    try:
+        from eval_vision import evaluate_classifier
+        if os.path.isdir(os.path.join("dataset_medicamentos", "val")):
+            vision_metrics = evaluate_classifier()
+    except Exception as exc:
+        vision_metrics = {"error": str(exc)}
+
+    return jsonify({
+        "chatbot": agent.metrics.summary(learned_path=agent.learned_path),
+        "vision": vision_metrics,
+    }), 200
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "5000"))

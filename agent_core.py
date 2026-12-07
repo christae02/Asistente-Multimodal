@@ -165,6 +165,64 @@ class PharmacyAssistantAgent:
             return None
         return match.group(1), match.group(2)
 
+    def _find_mentioned_meds(self, msg_lower: str) -> list[tuple[str, dict]]:
+        meds = self._get_med_dict()
+        found = []
+        for med_name, info in meds.items():
+            names_and_syns = [med_name.lower()] + [
+                s.lower() for s in info.get("sinonimos", []) if isinstance(s, str)
+            ]
+            if any(term and re.search(rf"\b{re.escape(term)}\b", msg_lower) for term in names_and_syns):
+                found.append((med_name, info))
+        return found
+
+    def _format_comparison(self, med_a: tuple[str, dict], med_b: tuple[str, dict]) -> str:
+        name_a, info_a = med_a
+        name_b, info_b = med_b
+        return (
+            f"**Comparación: {name_a} vs. {name_b}**\n"
+            f"- **Grupo:** {info_a.get('grupo_terapeutico', 'N/D')} | {info_b.get('grupo_terapeutico', 'N/D')}\n"
+            f"- **Presentación:** {info_a.get('presentacion', 'N/D')} | {info_b.get('presentacion', 'N/D')}\n"
+            f"- **Precio:** {info_a.get('precio', 'N/D')} | {info_b.get('precio', 'N/D')}\n"
+            f"- **Disponibilidad:** {info_a.get('stock', info_a.get('disponibilidad', 'N/D'))} | "
+            f"{info_b.get('stock', info_b.get('disponibilidad', 'N/D'))}\n"
+            f"- **Uso general:** {info_a.get('uso', 'N/D')} | {info_b.get('uso', 'N/D')}"
+        )
+
+    def _format_catalog(self) -> str:
+        meds = self._get_med_dict()
+        if not meds:
+            return "No hay medicamentos cargados en `knowledge_base.json`."
+        lines = ["**Catálogo disponible:**"]
+        for name, info in meds.items():
+            precio = info.get("precio", "N/D")
+            stock = info.get("stock", info.get("disponibilidad", "N/D"))
+            pres = info.get("presentacion", "N/D")
+            lines.append(f"- **{name}**: {precio} — {stock} ({pres})")
+        return "\n".join(lines)
+
+    def _format_learning_status(self) -> str:
+        syns = self.learned.get("synonyms", {})
+        unmatched = self.learned.get("unmatched", {})
+        syn_lines = []
+        for med, phrases in syns.items():
+            if phrases:
+                syn_lines.append(f"  - {med}: {', '.join(phrases)}")
+        syn_block = "\n".join(syn_lines) if syn_lines else "  - Ninguno registrado aún."
+
+        if unmatched:
+            top_u = sorted(unmatched.items(), key=lambda kv: kv[1], reverse=True)[:5]
+            u_block = "\n".join(f"  - '{phrase}' ({cnt}x)" for phrase, cnt in top_u)
+        else:
+            u_block = "  - Sin consultas pendientes."
+
+        return (
+            "**Estado de aprendizaje conversacional:**\n"
+            f"- **Sinónimos aprendidos:**\n{syn_block}\n"
+            f"- **Consultas sin coincidencia recientes:**\n{u_block}\n"
+            "- **Cómo enseñar:** `aprende: <frase> -> <Medicamento>`"
+        )
+
     def _search_text(self, message: str) -> str:
         teach_pair = self._parse_teach_command(message)
         if teach_pair is not None:
@@ -196,6 +254,22 @@ class PharmacyAssistantAgent:
 
         faq = self.kb.get("faq")
         if isinstance(faq, dict):
+            msg_lower = " ".join(message.lower().strip().split())
+
+            if any(k in msg_lower for k in
+                   ["comparar", "diferencia entre", "cual es mejor", "en que se diferencian", " vs "]):
+                mentioned = self._find_mentioned_meds(msg_lower)
+                if len(mentioned) >= 2:
+                    return self._format_comparison(mentioned[0], mentioned[1])
+                return "Indica dos medicamentos para comparar, por ejemplo: `comparar Ibuprofeno y Paracetamol 500mg`."
+
+            if any(k in msg_lower for k in
+                   ["catalogo", "lista de medicamentos", "que medicamentos tienen", "todos los medicamentos"]):
+                return self._format_catalog()
+
+            if any(k in msg_lower for k in
+                   ["que aprendiste", "sinonimos aprendidos", "consultas sin resolver", "como te entreno"]):
+                return self._format_learning_status()
             msg_tokens = {w for w in msg_lower.replace("?", "").replace("¿", "").split() if len(w) >= 4}
             best_answer = None
             best_score = 0

@@ -6,6 +6,62 @@
     "aviso_medico": "La información mostradas es orientativa y no sustituye la valoración de un médico o farmacéutico.",
     "contacto": "Mostrador principal y atención en línea durante horario de servicio"
   },
+  "funciones_usuario": {
+    "comparar_medicamentos": {
+      "patrones": [
+        "comparar",
+        "diferencia entre",
+        "cual es mejor",
+        "vs",
+        "contra",
+        "en que se diferencian"
+      ],
+      "descripcion": "Compara presentación, precio, disponibilidad, receta y uso entre dos medicamentos del catálogo."
+    },
+    "catalogo_y_precios": {
+      "patrones": [
+        "catalogo",
+        "lista de medicamentos",
+        "que medicamentos tienen",
+        "todos los medicamentos",
+        "tabla de precios",
+        "precios"
+      ],
+      "descripcion": "Muestra el catálogo de las 4 clases con precio, presentación y disponibilidad."
+    },
+    "resumen_stock_y_receta": {
+      "patrones": [
+        "resumen de inventario",
+        "estado del stock",
+        "cuales requieren receta",
+        "venta libre",
+        "disponibles"
+      ],
+      "descripcion": "Consulta existencia y requisitos de receta para todo el catálogo."
+    },
+    "guia_de_uso_y_seguridad": {
+      "patrones": [
+        "como tomar",
+        "con comida",
+        "en ayunas",
+        "precauciones generales",
+        "seguridad",
+        "recomendaciones de uso"
+      ],
+      "descripcion": "Ofrece pautas generales de administración, horarios habituales y precauciones básicas."
+    },
+    "estado_aprendizaje": {
+      "patrones": [
+        "que aprendiste",
+        "sinonimos aprendidos",
+        "frases aprendidas",
+        "consultas sin resolver",
+        "unmatched",
+        "como te entreno"
+      ],
+      "descripcion": "Muestra los sinónimos aprendidos en ejecución, consultas pendientes de revisión y cómo enseñar nuevas frases."
+    }
+  },
   "intenciones": {
     "saludo": {
       "patrones": [
@@ -18,7 +74,7 @@
         "saludos",
         "inicio"
       ],
-      "respuesta": "¡Hola! Puedo ayudarte a consultar información de **Ibuprofeno**, **Loratadina**, **Omeprazol** y **Paracetamol 500mg**, revisar precios o disponibilidad, resolver dudas de la farmacia o identificar una caja si subes su foto."
+      "respuesta": "¡Hola! Además de consultar **Ibuprofeno**, **Loratadina**, **Omeprazol** y **Paracetamol 500mg**, puedes **comparar medicamentos**, ver **catálogo y precios**, consultar **horarios, envíos o devoluciones**, subir una **foto de caja** o **enseñarme frases** con `aprende: frase -> Medicamento`."
     },
     "despedida": {
       "patrones": [
@@ -30,7 +86,7 @@
         "me retiro",
         "ya termine"
       ],
-      "respuesta": "¡Hasta luego! Si necesitas consultar otro medicamento, revisar precios o subir una foto de caja, aquí sigo disponible."
+      "respuesta": "¡Hasta luego! Cuando quieras comparar opciones, revisar precios o identificar una caja, aquí estaré."
     },
     "agradecimiento": {
       "patrones": [
@@ -41,7 +97,7 @@
         "muy util",
         "perfecto gracias"
       ],
-      "respuesta": "¡Con gusto! ¿Te gustaría revisar algún otro medicamento, su precio, disponibilidad o precauciones?"
+      "respuesta": "¡Con gusto! ¿Quieres comparar dos medicamentos, revisar políticas de entrega o consultar otro dato?"
     },
     "ayuda_capacidades": {
       "patrones": [
@@ -53,7 +109,7 @@
         "opciones",
         "instrucciones"
       ],
-      "respuesta": "Puedes escribir síntomas o nombres como **Ibuprofeno**, **Loratadina**, **Omeprazol** o **Paracetamol 500mg**, preguntar por **precio**, **stock**, **receta**, **horario**, **devoluciones** o **envíos**, subir una foto de la caja o usar `aprende: frase -> Medicamento`."
+      "respuesta": "Funciones disponibles:\n1. **Consultar por nombre o síntoma:** Ibuprofeno, Loratadina, Omeprazol, Paracetamol 500mg.\n2. **Comparar:** escribe por ejemplo `comparar Ibuprofeno y Paracetamol 500mg`.\n3. **Ver catálogo / precios / stock:** escribe `catalogo` o `precios`.\n4. **Políticas:** pregunta por `horario`, `receta`, `envio` o `devoluciones`.\n5. **Foto:** sube una imagen de la caja.\n6. **Enseñar en vivo:** escribe `aprende: <frase> -> <Medicamento>`."
     },
     "consultar_precio": {
       "patrones": [
@@ -66,7 +122,7 @@
         "mas barato",
         "mas caro"
       ],
-      "respuesta": "Precios actuales de referencia:\n- **Paracetamol 500mg**: $35.00 MXN\n- **Loratadina**: $42.00 MXN\n- **Ibuprofeno**: $48.00 MXN\n- **Omeprazol**: $55.00 MXN\nIndica el medicamento si deseas ver su ficha completa."
+      "respuesta": "Precios actuales de referencia:\n- **Paracetamol 500mg**: $35.00 MXN\n- **Loratadina**: $42.00 MXN\n- **Ibuprofeno**: $48.00 MXN\n- **Omeprazol**: $55.00 MXN"
     },
     "consultar_stock": {
       "patrones": [
@@ -99,7 +155,7 @@
         "venta libre",
         "necesito receta"
       ],
-      "respuesta": "Las presentaciones habituales de **Ibuprofeno**, **Loratadina**, **Omeprazol** (uso de corto plazo) y **Paracetamol 500mg** en nuestro catálogo no requieren receta para venta libre, aunque los fármacos sujetos a prescripción exigen receta vigente."
+      "respuesta": "Las presentaciones habituales de **Ibuprofeno**, **Loratadina**, **Omeprazol** (uso de corto plazo) y **Paracetamol 500mg** en nuestro catálogo no requieren receta para venta libre; los medicamentos sujetos a prescripción requieren receta médica vigente."
     },
     "consultar_envio_y_entrega": {
       "patrones": [
@@ -157,7 +213,7 @@
         "agregar sinonimo",
         "guardar frase"
       ],
-      "respuesta": "Puedes enseñarme nuevas frases escribiendo: `aprende: <frase o síntoma> -> <Medicamento>` (por ejemplo: `aprende: dolor de garganta -> Paracetamol 500mg`)."
+      "respuesta": "Puedes enseñarme nuevas frases escribiendo: `aprende: <frase o síntoma> -> <Medicamento>` (por ejemplo: `aprende: ardor en el pecho -> Omeprazol`)."
     }
   },
   "medicamentos": {
