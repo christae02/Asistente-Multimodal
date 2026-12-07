@@ -1,0 +1,286 @@
+{
+  "farmacia": {
+    "nombre": "Farmacia Asistente Multimodal",
+    "horario": "Lunes a sábado de 8:00 a 22:00 hrs; domingos de 9:00 a 20:00 hrs",
+    "entrega": "Retiro en mostrador y envío local sujeto a disponibilidad y validación de receta",
+    "aviso_medico": "La información mostradas es orientativa y no sustituye la valoración de un médico o farmacéutico.",
+    "contacto": "Mostrador principal y atención en línea durante horario de servicio"
+  },
+  "intenciones": {
+    "saludo": {
+      "patrones": [
+        "hola",
+        "buenas tardes",
+        "buenos dias",
+        "buenas noches",
+        "que tal",
+        "hey",
+        "saludos",
+        "inicio"
+      ],
+      "respuesta": "¡Hola! Puedo ayudarte a consultar información de **Ibuprofeno**, **Loratadina**, **Omeprazol** y **Paracetamol 500mg**, revisar precios o disponibilidad, resolver dudas de la farmacia o identificar una caja si subes su foto."
+    },
+    "despedida": {
+      "patrones": [
+        "adios",
+        "hasta luego",
+        "nos vemos",
+        "bye",
+        "gracias por todo",
+        "me retiro",
+        "ya termine"
+      ],
+      "respuesta": "¡Hasta luego! Si necesitas consultar otro medicamento, revisar precios o subir una foto de caja, aquí sigo disponible."
+    },
+    "agradecimiento": {
+      "patrones": [
+        "gracias",
+        "muchas gracias",
+        "te lo agradezco",
+        "excelente servicio",
+        "muy util",
+        "perfecto gracias"
+      ],
+      "respuesta": "¡Con gusto! ¿Te gustaría revisar algún otro medicamento, su precio, disponibilidad o precauciones?"
+    },
+    "ayuda_capacidades": {
+      "patrones": [
+        "ayuda",
+        "que puedes hacer",
+        "como funciona",
+        "funciones",
+        "menu",
+        "opciones",
+        "instrucciones"
+      ],
+      "respuesta": "Puedes escribir síntomas o nombres como **Ibuprofeno**, **Loratadina**, **Omeprazol** o **Paracetamol 500mg**, preguntar por **precio**, **stock**, **receta**, **horario**, **devoluciones** o **envíos**, subir una foto de la caja o usar `aprende: frase -> Medicamento`."
+    },
+    "consultar_precio": {
+      "patrones": [
+        "precio",
+        "cuanto cuesta",
+        "cuanto vale",
+        "costo",
+        "tarifa",
+        "cobran",
+        "mas barato",
+        "mas caro"
+      ],
+      "respuesta": "Precios actuales de referencia:\n- **Paracetamol 500mg**: $35.00 MXN\n- **Loratadina**: $42.00 MXN\n- **Ibuprofeno**: $48.00 MXN\n- **Omeprazol**: $55.00 MXN\nIndica el medicamento si deseas ver su ficha completa."
+    },
+    "consultar_stock": {
+      "patrones": [
+        "stock",
+        "disponibilidad",
+        "hay existencia",
+        "tienen disponible",
+        "cuantas cajas hay",
+        "inventario",
+        "agotado"
+      ],
+      "respuesta": "Disponibilidad actual en mostrador:\n- **Ibuprofeno**: Disponible (34 cajas)\n- **Loratadina**: Disponible (28 cajas)\n- **Omeprazol**: Disponible (41 cajas)\n- **Paracetamol 500mg**: Disponible (50 cajas)"
+    },
+    "consultar_horario": {
+      "patrones": [
+        "horario",
+        "a que hora abren",
+        "a que hora cierran",
+        "abierto hoy",
+        "domingos",
+        "fin de semana"
+      ],
+      "respuesta": "Atendemos de **lunes a sábado de 8:00 a 22:00 hrs** y **domingos de 9:00 a 20:00 hrs**."
+    },
+    "consultar_receta": {
+      "patrones": [
+        "receta",
+        "prescripcion",
+        "receta medica",
+        "venta libre",
+        "necesito receta"
+      ],
+      "respuesta": "Las presentaciones habituales de **Ibuprofeno**, **Loratadina**, **Omeprazol** (uso de corto plazo) y **Paracetamol 500mg** en nuestro catálogo no requieren receta para venta libre, aunque los fármacos sujetos a prescripción exigen receta vigente."
+    },
+    "consultar_envio_y_entrega": {
+      "patrones": [
+        "envio",
+        "envios",
+        "a domicilio",
+        "entrega",
+        "recoger",
+        "mostrador",
+        "tiempo de entrega"
+      ],
+      "respuesta": "Ofrecemos **retiro en mostrador** y **envío local** sujeto a disponibilidad de stock y validación de receta cuando aplique."
+    },
+    "consultar_devoluciones": {
+      "patrones": [
+        "devolucion",
+        "devoluciones",
+        "cambio",
+        "cambiar",
+        "reembolso",
+        "devolver"
+      ],
+      "respuesta": "Por seguridad sanitaria y control de calidad, no se aceptan devoluciones de medicamentos ya entregados, salvo error de surtido o defecto de empaque verificado al momento."
+    },
+    "consultar_seguridad_y_dosis": {
+      "patrones": [
+        "dosis",
+        "cada cuantas horas",
+        "tomar con comida",
+        "alcohol",
+        "embarazo",
+        "lactancia",
+        "efectos secundarios",
+        "interaccion",
+        "combinar"
+      ],
+      "respuesta": "Sigue siempre la indicación de tu médico o el instructivo del empaque. Evita mezclar medicamentos con alcohol, no dupliques principios activos y consulta a un profesional en embarazo, lactancia o enfermedades crónicas."
+    },
+    "identificar_por_imagen": {
+      "patrones": [
+        "subir foto",
+        "mandar imagen",
+        "reconocer caja",
+        "identificar medicamento",
+        "foto de caja",
+        "camara"
+      ],
+      "respuesta": "Adjunta una foto clara y bien iluminada de la caja en el chat; el modelo visual intentará identificarla entre **Ibuprofeno**, **Loratadina**, **Omeprazol** y **Paracetamol 500mg** y mostrará su ficha."
+    },
+    "ensenar_al_chat": {
+      "patrones": [
+        "aprender",
+        "ensenar",
+        "entrenar chat",
+        "agregar sinonimo",
+        "guardar frase"
+      ],
+      "respuesta": "Puedes enseñarme nuevas frases escribiendo: `aprende: <frase o síntoma> -> <Medicamento>` (por ejemplo: `aprende: dolor de garganta -> Paracetamol 500mg`)."
+    }
+  },
+  "medicamentos": {
+    "Ibuprofeno": {
+      "nombre_comercial_o_generico": "Ibuprofeno",
+      "grupo_terapeutico": "Antiinflamatorio no esteroideo (AINE) / Analgésico / Antipirético",
+      "presentacion": "Tabletas o cápsulas de 400 mg (caja con 10 o 20 unidades)",
+      "precio": "$48.00 MXN",
+      "stock": "Disponible (34 cajas)",
+      "receta": "No requiere receta para dosis habituales de venta libre",
+      "uso": "Alivio temporal del dolor leve a moderado (dolor dental, muscular, menstrual, de cabeza, articular) y reducción de fiebre.",
+      "via_administracion": "Oral, preferentemente con alimentos o leche para reducir irritación gástrica.",
+      "precauciones": "Evitar en caso de úlcera gástrica activa, sangrado digestivo, alergia a AINEs o ácido acetilsalicílico, insuficiencia renal/hepática grave o embarazo avanzado sin indicación médica.",
+      "efectos_adversos_comunes": "Malestar estomacal, náuseas, acidez o mareo leve.",
+      "sinonimos": [
+        "ibuprofeno 400",
+        "ibuprofeno 400 mg",
+        "dolor muscular",
+        "inflamacion",
+        "inflamar",
+        "fiebre",
+        "colicos",
+        "dolor menstrual",
+        "dolor de muela",
+        "dolor dental",
+        "golpe",
+        "torcedura",
+        "esguince",
+        "aine"
+      ]
+    },
+    "Loratadina": {
+      "nombre_comercial_o_generico": "Loratadina",
+      "grupo_terapeutico": "Antihistamínico H1 de segunda generación",
+      "presentacion": "Tabletas de 10 mg (caja con 10 o 20 tabletas)",
+      "precio": "$42.00 MXN",
+      "stock": "Disponible (28 cajas)",
+      "receta": "No requiere receta",
+      "uso": "Alivio sintomático de rinitis alérgica (estornudos, escurrimiento nasal, picazón en nariz, garganta o ojos) y urticaria leve.",
+      "via_administracion": "Oral, con o sin alimentos, generalmente una vez al día según indicación.",
+      "precauciones": "Consultar al médico en embarazo, lactancia o insuficiencia hepática; aunque produce menos somnolencia que antihistamínicos clásicos, puede causar fatiga o sequedad bucal leve.",
+      "efectos_adversos_comunes": "Cefalea leve, sequedad de boca o somnolencia ocasional.",
+      "sinonimos": [
+        "loratadina 10",
+        "loratadina 10 mg",
+        "alergia",
+        "alergias",
+        "alergico",
+        "rinitis",
+        "estornudos",
+        "escurrimiento nasal",
+        "comezon",
+        "picazon",
+        "ronchas",
+        "urticaria",
+        "antihistaminico"
+      ]
+    },
+    "Omeprazol": {
+      "nombre_comercial_o_generico": "Omeprazol",
+      "grupo_terapeutico": "Inhibidor de la bomba de protones (IBP)",
+      "presentacion": "Cápsulas de liberación retardada de 20 mg (caja con 14 o 30 cápsulas)",
+      "precio": "$55.00 MXN",
+      "stock": "Disponible (41 cajas)",
+      "receta": "No requiere receta para uso de corto plazo; consulta médica si los síntomas persisten más de 14 días",
+      "uso": "Reducción de la producción de ácido gástrico, reflujo gastroesofágico, agruras, acidez estomacal frecuente o molestias asociadas a exceso de ácido.",
+      "via_administracion": "Oral, preferentemente por la mañana antes del primer alimento; tragar la cápsula entera sin masticar, abrir ni triturar.",
+      "precauciones": "No está indicado para alivio inmediato de dolor agudo; el uso prolongado sin supervisión médica puede asociarse a deficiencia de vitamina B12 o magnesio y cambios en densidad ósea.",
+      "efectos_adversos_comunes": "Dolor de cabeza leve, gases, náuseas o estreñimiento/diarrea ocasional.",
+      "sinonimos": [
+        "omeprazol 20",
+        "omeprazol 20 mg",
+        "agruras",
+        "acidez",
+        "acidez estomacal",
+        "reflujo",
+        "ardor de estomago",
+        "gastritis",
+        "estomago",
+        "inhibidor de bomba de protones",
+        "ibp"
+      ]
+    },
+    "Paracetamol 500mg": {
+      "nombre_comercial_o_generico": "Paracetamol 500 mg (Acetaminofén)",
+      "grupo_terapeutico": "Analgésico y antipirético",
+      "presentacion": "Tabletas de 500 mg (caja con 20 tabletas)",
+      "precio": "$35.00 MXN",
+      "stock": "Disponible (50 cajas)",
+      "receta": "No requiere receta",
+      "uso": "Alivio temporal de fiebre y dolor leve a moderado (dolor de cabeza, malestar general, cuerpo cortado, dolor de garganta o molestias leves).",
+      "via_administracion": "Oral, con suficiente agua, con o sin alimentos.",
+      "precauciones": "No exceder la dosis máxima diaria recomendada ni combinar con otros productos que contengan paracetamol; extremar precaución en enfermedades hepáticas o consumo habitual de alcohol.",
+      "efectos_adversos_comunes": "Raros a dosis habituales; vigilar señales de alerta si hay sobredosis o daño hepático previo.",
+      "sinonimos": [
+        "paracetamol",
+        "paracetamol 500",
+        "paracetamol 500 mg",
+        "acetaminofen",
+        "dolor de cabeza",
+        "jaqueca",
+        "calentura",
+        "fiebre",
+        "malestar",
+        "cuerpo cortado",
+        "dolor de garganta"
+      ]
+    }
+  },
+  "politicas": {
+    "recetas": "Los medicamentos controlados o que requieren prescripción médica exigen receta vigente y legible al momento de la compra o entrega.",
+    "devoluciones": "Por seguridad sanitaria y control de cadena de frío/calidad, no se aceptan devoluciones de medicamentos una vez entregados, salvo error de surtido o defecto de empaque verificado al momento.",
+    "interacciones": "Si tomas otros medicamentos o tienes condiciones crónicas, consulta a un médico o farmacéutico antes de combinar tratamientos.",
+    "privacidad_y_imagenes": "Las imágenes enviadas se usan para estimar la clase del empaque y mostrar la ficha correspondiente; evita incluir datos personales sensibles en las fotos."
+  },
+  "faq": {
+    "¿Cuál es el horario de atención?": "Atendemos de lunes a sábado de 8:00 a 22:00 hrs y domingos de 9:00 a 20:00 hrs.",
+    "¿Necesito receta médica para comprar?": "Los medicamentos de venta libre de nuestro catálogo (Ibuprofeno, Loratadina, Omeprazol de corto plazo y Paracetamol 500mg) no requieren receta, mientras que los fármacos de prescripción exigen receta médica vigente.",
+    "¿Puedo subir una foto de la caja para identificar el medicamento?": "Sí, puedes subir una foto clara de la caja en el chat para que el modelo visual intente identificarla entre las 4 clases y muestre su información.",
+    "¿Qué pasa si el modelo visual tiene baja confianza?": "Si la confianza es baja o la foto es borrosa, intenta tomar otra foto con mejor iluminación y encuadre, o escribe directamente el nombre del medicamento.",
+    "¿Puedo combinar medicamentos o tomarlos con alcohol?": "No se recomienda mezclar medicamentos con alcohol ni combinar fármacos sin revisión médica o farmacéutica previa, especialmente si comparten efectos o vías metabólicas.",
+    "¿Aceptan devoluciones de medicamentos?": "Por normatividad y seguridad sanitaria, no proceden devoluciones de medicamentos ya entregados, excepto si hubo error en el surtido o falla de origen comprobable.",
+    "¿Cómo tomo el Omeprazol?": "Generalmente se toma por la mañana antes del primer alimento y la cápsula debe tragarse entera sin abrir, masticar ni triturar.",
+    "¿Con qué se toma el Ibuprofeno?": "Suele tomarse por vía oral, preferentemente acompañado de alimentos o leche para disminuir la irritación gástrica."
+  }
+}
