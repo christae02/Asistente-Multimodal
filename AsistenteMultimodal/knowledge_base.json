@@ -1,0 +1,158 @@
+{
+  "horarios": "Lunes a sábado de 8:00 a 22:00 hrs y domingos de 9:00 a 20:00 hrs.",
+  "politicas": "Por normatividad sanitaria y seguridad del paciente, no se aceptan devoluciones ni cambios de medicamentos una vez entregados, salvo que presenten defectos de fábrica, empaque dañado o error de dispensación comprobable.",
+  "politicas_receta": "Los medicamentos que requieren receta médica solo pueden dispensarse presentando receta vigente y cumpliendo con los requisitos aplicables; el asistente orienta de forma informativa y no sustituye una consulta médica.",
+  "politicas_envio": "Las entregas a domicilio locales se realizan en un estimado de 45 a 90 minutos según disponibilidad y zona de cobertura, previa confirmación de existencia.",
+  "faq": [
+    {
+      "pregunta": "¿Realizan entregas a domicilio?",
+      "respuesta": "Sí, contamos con entrega a domicilio en zonas cubiertas tras verificar existencia y condiciones del medicamento."
+    },
+    {
+      "pregunta": "¿Aceptan pagos con tarjeta o transferencia?",
+      "respuesta": "Sí, aceptamos efectivo, tarjeta de débito y crédito, y transferencia bancaria."
+    },
+    {
+      "pregunta": "¿Emiten factura fiscal?",
+      "respuesta": "Sí, puedes solicitar tu factura dentro del mes en curso presentando tus datos fiscales y comprobante de compra."
+    },
+    {
+      "pregunta": "¿Cómo puedo consultar si hay un medicamento o identificar una caja?",
+      "respuesta": "Puedes escribir el nombre del medicamento o subir una fotografía nítida de la caja para identificarlo y verificar disponibilidad."
+    },
+    {
+      "pregunta": "¿Qué hago si tengo una reacción adversa o emergencia médica?",
+      "respuesta": "Si se trata de una urgencia o síntoma grave, acude de inmediato a un servicio médico de urgencias; si deseas orientación general o reportar un problema con tu pedido, te conectamos con un farmacéutico o asesor."
+    },
+    {
+      "pregunta": "¿Manejan genéricos y patente?",
+      "respuesta": "Sí, contamos con opciones genéricas y de patente según disponibilidad; un farmacéutico o asesor puede orientarte sobre equivalencias."
+    },
+    {
+      "pregunta": "¿Cómo puedo hablar con un farmacéutico o asesor?",
+      "respuesta": "Puedes pedirlo en el chat o pulsar 'Hablar con asesor' para transferir tu conversación junto con el historial."
+    },
+    {
+      "pregunta": "¿Cómo funciona la lectura de imagen en la farmacia?",
+      "respuesta": "Sube una foto clara del empaque o producto; si la imagen es borrosa o la confianza es baja, el asistente te pedirá confirmar el nombre del producto."
+    }
+  ],
+  "productos": {
+    "Paracetamol 500 mg Tabletas": {
+      "precio": 45,
+      "stock": 38,
+      "categoria": "Analgésico / Antipirético",
+      "presentacion": "Caja con 20 tabletas",
+      "requiere_receta": false,
+      "descripcion": "Auxiliar en el alivio de fiebre y dolor leve a moderado."
+    },
+    "Ibuprofeno 400 mg Cápsulas": {
+      "precio": 68,
+      "stock": 25,
+      "categoria": "Antiinflamatorio / Analgésico",
+      "presentacion": "Caja con 10 cápsulas",
+      "requiere_receta": false,
+      "descripcion": "Indicado para dolor e inflamación leve o moderada."
+    },
+    "Loratadina 10 mg Tabletas": {
+      "precio": 54,
+      "stock": 19,
+      "categoria": "Antihistamínico",
+      "presentacion": "Caja con 20 tabletas",
+      "requiere_receta": false,
+      "descripcion": "Auxiliar en el alivio temporal de síntomas de alergia como estornudos y congestión."
+    },
+    "Omeprazol 20 mg Cápsulas": {
+      "precio": 75,
+      "stock": 16,
+      "categoria": "Gastrointestinal",
+      "presentacion": "Caja con 14 cápsulas",
+      "requiere_receta": false,
+      "descripcion": "Auxiliar en el tratamiento de acidez estomacal y reflujo."
+    },
+    "Amoxicilina 500 mg Cápsulas": {
+      "precio": 110,
+      "stock": 12,
+      "categoria": "Antibiótico",
+      "presentacion": "Caja con 12 cápsulas",
+      "requiere_receta": true,
+      "descripcion": "Antibiótico de uso controlado sujeto a prescripción médica vigente."
+    },
+    "Losartán 50 mg Tabletas": {
+      "precio": 95,
+      "stock": 8,
+      "categoria": "Cardiovascular",
+      "presentacion": "Caja con 30 tabletas",
+      "requiere_receta": true,
+      "descripcion": "Medicamento de seguimiento médico; consulta disponibilidad y condiciones con un asesor."
+    },
+    "Solución Salina Nasal 0.9%": {
+      "precio": 82,
+      "stock": 21,
+      "categoria": "Cuidado respiratorio",
+      "presentacion": "Frasco con 60 ml",
+      "requiere_receta": false,
+      "descripcion": "Solución para limpieza y descongestión nasal suave."
+    },
+    "Suero Oral Electrolitos": {
+      "precio": 36,
+      "stock": 44,
+      "categoria": "Hidratación",
+      "presentacion": "Envase de 600 ml",
+      "requiere_receta": false,
+      "descripcion": "Solución de rehidratación oral para reposición de líquidos y electrolitos."
+    },
+    "Gel Antibacterial 70% Alcohol": {
+      "precio": 49,
+      "stock": 30,
+      "categoria": "Higiene y prevención",
+      "presentacion": "Botella de 250 ml",
+      "requiere_receta": false,
+      "descripcion": "Sanitizante de manos de uso diario."
+    },
+    "Alcohol Etílico 70%": {
+      "precio": 38,
+      "stock": 0,
+      "categoria": "Curación y antisépticos",
+      "presentacion": "Frasco de 500 ml",
+      "requiere_receta": false,
+      "descripcion": "Antiséptico de uso externo temporalmente agotado en sucursal."
+    },
+    "Gasas Estériles": {
+      "precio": 52,
+      "stock": 27,
+      "categoria": "Curación y botiquín",
+      "presentacion": "Sobre con 10 piezas",
+      "requiere_receta": false,
+      "descripcion": "Material estéril para limpieza y protección de heridas superficiales."
+    },
+    "Termómetro Digital Clínico": {
+      "precio": 165,
+      "stock": 9,
+      "categoria": "Dispositivos médicos",
+      "presentacion": "1 unidad con estuche",
+      "requiere_receta": false,
+      "descripcion": "Termómetro digital para medición de temperatura corporal."
+    }
+  },
+  "casos_aprendidos": [
+    {
+      "id": "CASE-FAR-001",
+      "modelo": "Alcohol Etílico 70%",
+      "consulta": "Consulta de existencia cuando el producto está agotado",
+      "resolucion": "Se indica falta de existencia actual y se sugiere alternativa de curación o escalamiento a asesor."
+    },
+    {
+      "id": "CASE-FAR-002",
+      "modelo": "Amoxicilina 500 mg Cápsulas",
+      "consulta": "Solicitud de antibiótico sin mención de receta",
+      "resolucion": "Se informa existencia y precio referencial, recordando la necesidad de receta médica vigente y derivando si aplica."
+    },
+    {
+      "id": "CASE-FAR-003",
+      "modelo": "Ibuprofeno 400 mg Cápsulas",
+      "consulta": "Foto borrosa de caja con duda entre analgésicos",
+      "resolucion": "Se solicita confirmación del nombre y gramaje antes de mostrar precio o stock."
+    }
+  ]
+}
